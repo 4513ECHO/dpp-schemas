@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "plugins"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "ftplugins": {
+      "$ref": "#/$defs/Ftplugins"
+    },
+    "hooks_file": {
+      "$ref": "#/$defs/ArrayOrString"
+    },
+    "multiple_hooks": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "plugins"
+        ],
+        "properties": {
+          "plugins": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "hooks_file": {
+            "type": "string"
+          },
+          "hook_add": {
+            "type": "string"
+          },
+          "hook_source": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "plugins": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/Plugin"
+      }
+    },
+    "multiple_plugins": {
+      "deprecated": true
+    }
+  },
+  "$defs": {
+    "Plugin": {
+      "type": "object",
+      "required": [
+        "repo"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "augroup": {
+          "type": "string"
+        },
+        "denops_wait": {
+          "type": "boolean"
+        },
+        "depends": {
+          "$ref": "#/$defs/ArrayOrString"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extAttrs": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "ftplugin": {
+          "$ref": "#/$defs/Ftplugins"
+        },
+        "group": {
+          "$ref": "#/$defs/ArrayOrString"
+        },
+        "if": {
+          "type": [
+            "boolean",
+            "string"
+          ]
+        },
+        "lazy": {
+          "type": "boolean"
+        },
+        "local": {
+          "type": "boolean"
+        },
+        "merged": {
+          "type": "boolean"
+        },
+        "merge_ftdetect": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "on_cmd": {
+          "$ref": "#/$defs/ArrayOrString"
+        },
+        "on_event": {
+          "$ref": "#/$defs/ArrayOrString"
+        },
+        "on_func": {
+          "$ref": "#/$defs/ArrayOrString"
+        },
+        "on_ft": {
+          "$ref": "#/$defs/ArrayOrString"
+        },
+        "on_if": {
+          "$ref": "#/$defs/ArrayOrString"
+        },
+        "on_lua": {
+          "$ref": "#/$defs/ArrayOrString"
+        },
+        "on_map": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "patternProperties": {
+                "^[nicvxsotl]+$": {
+                  "$ref": "#/$defs/ArrayOrString"
+                }
+              }
+            },
+            {
+              "$ref": "#/$defs/ArrayOrString"
+            }
+          ]
+        },
+        "on_path": {
+          "$ref": "#/$defs/ArrayOrString"
+        },
+        "on_post_source": {
+          "$ref": "#/$defs/ArrayOrString"
+        },
+        "on_root": {
+          "$ref": "#/$defs/ArrayOrString"
+        },
+        "on_source": {
+          "$ref": "#/$defs/ArrayOrString"
+        },
+        "path": {
+          "type": "string"
+        },
+        "priority": {
+          "type": "integer"
+        },
+        "protocol": {
+          "type": "string"
+        },
+        "protocolAttrs": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "repo": {
+          "type": "string"
+        },
+        "rev": {
+          "type": "string"
+        },
+        "rtp": {
+          "type": "string"
+        },
+        "script_type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "hooks_file": {
+          "$ref": "#/$defs/ArrayOrString"
+        },
+        "hook_add": {
+          "type": "string"
+        },
+        "hook_depends_update": {
+          "type": "string"
+        },
+        "hook_done_update": {
+          "type": "string"
+        },
+        "hook_post_source": {
+          "type": "string"
+        },
+        "hook_post_update": {
+          "type": "string"
+        },
+        "hook_pre_update": {
+          "type": "string"
+        },
+        "hook_source": {
+          "type": "string"
+        },
+        "lua_add": {
+          "type": "string"
+        },
+        "lua_depends_update": {
+          "type": "string"
+        },
+        "lua_done_update": {
+          "type": "string"
+        },
+        "lua_post_source": {
+          "type": "string"
+        },
+        "lua_post_update": {
+          "type": "string"
+        },
+        "lua_pre_update": {
+          "type": "string"
+        },
+        "lua_source": {
+          "type": "string"
+        },
+        "frozen": {
+          "deprecated": true
+        },
+        "build": {
+          "deprecated": true
+        }
+      }
+    },
+    "Ftplugins": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[0-9a-zA-Z_.-]+$"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "ArrayOrString": {
+      "type": [
+        "array",
+        "string"
+      ],
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
